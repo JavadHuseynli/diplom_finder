@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View DOC File</title>
+</head>
+<body>
+
+<iframe id="docViewer" src="" width="100%" height="600px" style="border: none;"></iframe>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.0.3/mammoth.browser.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var docUrl = "uploads_file/2022, 2023.docx"; // Path to your DOC file
+
+    mammoth.convertToHtml({url: docUrl})
+        .then(displayDocContent)
+        .catch(handleError);
+
+    function displayDocContent(result) {
+        var docViewer = document.getElementById('docViewer');
+        docViewer.contentWindow.document.open();
+        docViewer.contentWindow.document.write(result.value);
+        docViewer.contentWindow.document.close();
+    }
+
+    function handleError(error) {
+        console.error("Error loading DOC content:", error);
+    }
+});
+</script>
+
+</body>
+</html>

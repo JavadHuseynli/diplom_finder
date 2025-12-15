@@ -1,0 +1,5 @@
+# Ignore the actual API configuration file
+api_config.php
+
+# But keep the example file
+!api_config.example.php
